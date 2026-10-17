@@ -31,6 +31,8 @@ public class TroubleViewModel : INotifyPropertyChanged
     private readonly ILogger<TroubleViewModel> _logger;
     private readonly SorterService _sorterService;
     private readonly AppState _appState;
+    private readonly string _pseudo;
+    private bool _closed = false;
 
     public TroubleViewModel()
     {
@@ -38,8 +40,32 @@ public class TroubleViewModel : INotifyPropertyChanged
         _sorterService = AppHost.shared.GetService<SorterService>();
         _appState = AppHost.shared.GetService<AppState>();
 
+        // Remember which bag this dialog was opened for.
+        _pseudo = _appState.Pseudo;
+        _appState.PropertyChanged += AppState_PropertyChanged;
+
         CancelPressedCommand = new RelayCommand(CancelPressed);
         ConfirmPressedCommand = new RelayCommand(ConfirmPressed);
+    }
+
+    public void Closed()
+    {
+        _closed = true;
+        _appState.PropertyChanged -= AppState_PropertyChanged;
+    }
+
+    private void AppState_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(AppState.Pseudo))
+            return;
+
+        // The bag changed while this dialog was open. Cancel so the choice isn't applied to the new bag.
+        // PropertyChanged can be raised off the UI thread, so marshal the close.
+        Window?.Dispatcher.InvokeAsync(() =>
+        {
+            if (!_closed)
+                CancelPressed();
+        });
     }
 
     private void CancelPressed()
@@ -55,6 +81,13 @@ public class TroubleViewModel : INotifyPropertyChanged
     {
         if (Window == null)
             return;
+
+        // The bag may have changed before the auto-close had a chance to run.
+        if (_appState.Pseudo != _pseudo)
+        {
+            CancelPressed();
+            return;
+        }
 
         _appState.IATA = "";
         _appState.Destination = _sorterService.GetTroubleDestination();

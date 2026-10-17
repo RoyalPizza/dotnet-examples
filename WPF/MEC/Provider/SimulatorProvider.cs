@@ -63,14 +63,11 @@ public class SimulatorProvider : IProvider, IService
         // We require parameters instead of using the app state only so that it
         // is clear these values MUST be set prior to dispatching.
 
-        if (string.IsNullOrWhiteSpace(pseudo))
-            throw new ArgumentNullException(nameof(pseudo));
-        if (iata is null)
-            throw new InvalidOperationException($"{nameof(iata)} cannot be null or empty.");
+        ArgumentException.ThrowIfNullOrWhiteSpace(pseudo);
+        ArgumentNullException.ThrowIfNull(iata);
         if (iata.Length > 10)
-            throw new InvalidOperationException($"{nameof(iata)} code cannot exceed 10 characters.");
-        if (destination <= 0)
-            throw new InvalidOperationException($"{nameof(destination)} must be greater than 1.");
+            throw new ArgumentException($"{nameof(iata)} cannot exceed 10 characters.", nameof(iata));
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(destination);
 
         try
         {

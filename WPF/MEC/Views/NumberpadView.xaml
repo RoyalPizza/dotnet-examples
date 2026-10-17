@@ -32,7 +32,7 @@
             <Button Content="8" Command="{Binding NumberPressedCommand}" IsEnabled="{Binding EditEnabled}" CommandParameter="8" FontSize="48" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="5"/>
             <Button Content="9" Command="{Binding NumberPressedCommand}" IsEnabled="{Binding EditEnabled}" CommandParameter="9" FontSize="48" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="5"/>
 
-            <Button Content="Del" Command="{Binding DeletePressedCommand}" FontSize="48" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="5"/>
+            <Button Content="Del" Command="{Binding DeletePressedCommand}" IsEnabled="{Binding DeleteEnabled}" FontSize="48" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="5"/>
             <Button Content="0" Command="{Binding NumberPressedCommand}" IsEnabled="{Binding EditEnabled}" CommandParameter="0" FontSize="48" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="5"/>
 
         </UniformGrid>

@@ -20,6 +20,7 @@ public interface IProvider
     /// <summary>
     /// Dispatches a bag with specified parameters.
     /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the pseudo, IATA, or destination is invalid.</exception>
     /// <exception cref="ProviderFailedException">Thrown when dispatch fails.</exception>
     Task DispatchAsync(string pseudo, string iata, int destination);
 }

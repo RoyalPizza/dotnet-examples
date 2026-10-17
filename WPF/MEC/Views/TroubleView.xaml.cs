@@ -13,5 +13,11 @@ namespace MEC.Views
             if (DataContext is TroubleViewModel viewModel)
                 viewModel.Window = this;
         }
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            if (DataContext is TroubleViewModel viewModel)
+                viewModel.Closed();
+        }
     }
 }

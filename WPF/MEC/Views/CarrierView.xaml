@@ -7,7 +7,7 @@
         xmlns:views="clr-namespace:MEC.Views"
         mc:Ignorable="d"
         Title="Carriers" Height="450" Width="400"
-        Loaded="Window_Loaded"
+        Loaded="Window_Loaded" Closed="Window_Closed"
         WindowStartupLocation="CenterScreen" WindowStyle="SingleBorderWindow" ResizeMode="NoResize">
     <Window.DataContext>
         <views:CarrierViewModel />
@@ -31,7 +31,7 @@
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Content="Cancel" MinHeight="50" MinWidth="100" Command="{Binding CancelPressedCommand}" Margin="5"/>
-            <Button Content="Confirm" MinHeight="50" MinWidth="100" Command="{Binding ConfirmPressedCommand}" Margin="5"/>
+            <Button Content="Confirm" MinHeight="50" MinWidth="100" Command="{Binding ConfirmPressedCommand}" IsEnabled="{Binding ConfirmEnabled}" Margin="5"/>
         </StackPanel>
     </Grid>
 </Window>

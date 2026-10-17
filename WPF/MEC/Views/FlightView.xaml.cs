@@ -20,4 +20,10 @@ public partial class FlightView : Window
         if (DataContext is FlightViewModel viewModel)
             viewModel.Loaded();
     }
+
+    private void Window_Closed(object sender, EventArgs e)
+    {
+        if (DataContext is FlightViewModel viewModel)
+            viewModel.Closed();
+    }
 }
