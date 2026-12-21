@@ -1,4 +1,7 @@
 # Dotnet Examples
+
+> **Discontinued.** This repository is archived and no longer maintained. It will be deleted eventually.
+
 Portfolio of .NET applications showcasing key tech stacks and patterns.
 
 The apps share one made-up domain: a baggage handling system (BHS) at an airport, with flights, carriers (airlines) and piers (sort destinations). Each one is small and runs on its own, with no external database or setup. The apps that store data use a local SQLite file that is created and seeded with sample data on first run.
