@@ -49,6 +49,7 @@ public sealed class AppState : INotifyPropertyChanged
                 _pseudo = value;
                 _iata = ""; // when pseudo changes, this must change with it
                 _destination = 0; // when pseudo changes, this must change with it
+                _dispatched = false; // when pseudo changes, this must change with it
                 OnPropertyChanged(nameof(Pseudo));
             }
         }
@@ -78,6 +79,21 @@ public sealed class AppState : INotifyPropertyChanged
             {
                 _destination = value;
                 OnPropertyChanged(nameof(Destination));
+            }
+        }
+    }
+
+    // True once the current bag has been dispatched. Stays true until the PLC presents a new pseudo.
+    private bool _dispatched = false;
+    public bool Dispatched
+    {
+        get => _dispatched;
+        set
+        {
+            if (_dispatched != value)
+            {
+                _dispatched = value;
+                OnPropertyChanged(nameof(Dispatched));
             }
         }
     }

@@ -76,11 +76,16 @@ public class DispatchViewModel : INotifyPropertyChanged
     private void AppState_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         Pseudo = _appState.Pseudo;
-        DispatchEnabled = _appState.Destination != 0;
+        bool bagPresent = !string.IsNullOrEmpty(Pseudo) && Pseudo != "0";
+        DispatchEnabled = bagPresent && !_appState.Dispatched && _appState.Destination > 0;
 
-        if (string.IsNullOrEmpty(Pseudo) || Pseudo == "0")
+        if (!bagPresent)
         {
             DispatchMessage = "";
+        }
+        else if (_appState.Dispatched)
+        {
+            DispatchMessage = "Bag dispatched. Waiting for next bag.";
         }
         else if (_appState.Destination == 0)
         {
@@ -97,15 +102,25 @@ public class DispatchViewModel : INotifyPropertyChanged
     {
         try
         {
-            await _provder.DispatchAsync(_appState.Pseudo, _appState.IATA, _appState.Destination);
+            // Snapshot the bag before the write. The PLC can change the pseudo mid-write, which resets AppState.
+            string pseudo = _appState.Pseudo;
+            string iata = _appState.IATA;
+            int destination = _appState.Destination;
+            var dispatchMode = _appState.DispatchMode;
 
-            string destinationName = _sorterService.GetDestinationName(_appState.Destination);
+            await _provder.DispatchAsync(pseudo, iata, destination);
+
+            // Lock the station until the next bag arrives. If the pseudo already changed during the write, the new bag must not be locked.
+            if (_appState.Pseudo == pseudo)
+                _appState.Dispatched = true;
+
+            string destinationName = _sorterService.GetDestinationName(destination);
             var history = new DispatchHistory()
             {
-                Pseudo = _appState.Pseudo,
-                IATA = _appState.IATA,
+                Pseudo = pseudo,
+                IATA = iata,
                 Destination = destinationName,
-                DispatchType = _appState.DispatchMode.ToString()
+                DispatchType = dispatchMode.ToString()
             };
             _appState.DispatchHistories.Insert(0, history);
         }

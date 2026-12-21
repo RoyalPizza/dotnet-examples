@@ -17,6 +17,20 @@ public class EnabledViewModel : INotifyPropertyChanged
     public ICommand PierPressedCommand { get; }
     public ICommand TroublePressedCommand { get; }
 
+    private bool _selectDestinationEnabled = false;
+    public bool SelectDestinationEnabled
+    {
+        get => _selectDestinationEnabled;
+        private set
+        {
+            if (_selectDestinationEnabled != value)
+            {
+                _selectDestinationEnabled = value;
+                OnPropertyChanged(nameof(SelectDestinationEnabled));
+            }
+        }
+    }
+
     private readonly AppState _appState;
     private readonly ILogger<DisabledViewModel> _logger;
     private readonly IProvider _provider;
@@ -27,12 +41,32 @@ public class EnabledViewModel : INotifyPropertyChanged
         _appState = AppHost.shared.GetService<AppState>();
         _provider = AppHost.shared.GetService<IProvider>();
 
+        _appState.PropertyChanged += AppState_PropertyChanged;
+        _selectDestinationEnabled = CanSelectDestination();
+
         DisablePressedCommand = new AsyncRelayCommand(DisablePressed);
         LogsPressedCommand = new RelayCommand(LogsPressed);
         FlightPressedCommand = new RelayCommand(FlightPressed);
         CarrierPressedCommand = new RelayCommand(CarrierPressed);
         PierPressedCommand = new RelayCommand(PierPressed);
         TroublePressedCommand = new RelayCommand(TroublePressed);
+    }
+
+    public void Unloaded()
+    {
+        _appState.PropertyChanged -= AppState_PropertyChanged;
+    }
+
+    private void AppState_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(AppState.Pseudo) || e.PropertyName == nameof(AppState.Dispatched))
+            SelectDestinationEnabled = CanSelectDestination();
+    }
+
+    private bool CanSelectDestination()
+    {
+        bool bagPresent = !string.IsNullOrEmpty(_appState.Pseudo) && _appState.Pseudo != "0";
+        return bagPresent && !_appState.Dispatched;
     }
 
     private async Task DisablePressed()

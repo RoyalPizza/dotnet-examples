@@ -20,4 +20,10 @@ public partial class PierView : Window
         if (DataContext is PierViewModel viewModel)
             viewModel.Loaded();
     }
+
+    private void Window_Closed(object sender, EventArgs e)
+    {
+        if (DataContext is PierViewModel viewModel)
+            viewModel.Closed();
+    }
 }

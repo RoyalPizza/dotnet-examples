@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:MEC.Views"
         xmlns:views="clr-namespace:MEC.Views"
         mc:Ignorable="d"
-        Title="Trouble Bag" Height="450" Width="400"
+        Title="Trouble Bag" Height="450" Width="400" Closed="Window_Closed"
         WindowStartupLocation="CenterScreen" WindowStyle="SingleBorderWindow" ResizeMode="NoResize">
     <Window.DataContext>
         <views:TroubleViewModel />

@@ -6,7 +6,8 @@
              xmlns:local="clr-namespace:MEC"
              xmlns:views="clr-namespace:MEC.Views"
              mc:Ignorable="d"
-             d:DesignHeight="768" d:DesignWidth="1024">
+             d:DesignHeight="768" d:DesignWidth="1024"
+             Unloaded="UserControl_Unloaded">
     <UserControl.DataContext>
         <views:EnabledViewModel />
     </UserControl.DataContext>
@@ -27,7 +28,7 @@
 
             <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="25,5,25,5">
                 <Button Content="Logs" FontSize="24" MinWidth="100" MinHeight="75" Padding="15" Margin="5,5,15,5" Command="{Binding LogsPressedCommand}" />
-                <Button Content="Trouble" FontSize="24" MinWidth="100" MinHeight="75" Padding="15" Margin="5,5,15,5" Command="{Binding TroublePressedCommand}"/>
+                <Button Content="Trouble" FontSize="24" MinWidth="100" MinHeight="75" Padding="15" Margin="5,5,15,5" Command="{Binding TroublePressedCommand}" IsEnabled="{Binding SelectDestinationEnabled}"/>
             </StackPanel>
 
             <views:HistoryView Grid.Row="2" Margin="25" />
@@ -47,9 +48,9 @@
                 </Grid.RowDefinitions>
                 <Button Grid.Row="0" Content="Disable" Command="{Binding DisablePressedCommand}" VerticalAlignment="Center" HorizontalAlignment="Right"  MinWidth="100" MinHeight="75" Margin="10" FontSize="24" />
                 <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="25">
-                    <Button Content="Flight" FontSize="24" MinWidth="100" MinHeight="75" Padding="15" Margin="5,5,15,5" Command="{Binding FlightPressedCommand}" />
-                    <Button Content="Carrier" FontSize="24" MinWidth="100" MinHeight="75" Padding="15" Margin="5,5,15,5" Command="{Binding CarrierPressedCommand}" />
-                    <Button Content="Pier" FontSize="24" MinWidth="100" MinHeight="75" Padding="15" Margin="5,5,15,5" Command="{Binding PierPressedCommand}" />
+                    <Button Content="Flight" FontSize="24" MinWidth="100" MinHeight="75" Padding="15" Margin="5,5,15,5" Command="{Binding FlightPressedCommand}" IsEnabled="{Binding SelectDestinationEnabled}" />
+                    <Button Content="Carrier" FontSize="24" MinWidth="100" MinHeight="75" Padding="15" Margin="5,5,15,5" Command="{Binding CarrierPressedCommand}" IsEnabled="{Binding SelectDestinationEnabled}" />
+                    <Button Content="Pier" FontSize="24" MinWidth="100" MinHeight="75" Padding="15" Margin="5,5,15,5" Command="{Binding PierPressedCommand}" IsEnabled="{Binding SelectDestinationEnabled}" />
                 </StackPanel>
             </Grid>
 

@@ -41,6 +41,20 @@ internal sealed class NumberpadViewModel : INotifyPropertyChanged
         }
     }
 
+    private bool _deleteEnabled = false;
+    public bool DeleteEnabled
+    {
+        get => _deleteEnabled;
+        private set
+        {
+            if (_deleteEnabled != value)
+            {
+                _deleteEnabled = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DeleteEnabled)));
+            }
+        }
+    }
+
     private readonly ILogger<NumberpadViewModel> _logger;
     private readonly AppState _appState;
     private readonly SorterService _sorter;
@@ -64,13 +78,25 @@ internal sealed class NumberpadViewModel : INotifyPropertyChanged
 
     private void OnNumberPressed(string number)
     {
+        ClearDestination();
         Display += number;
     }
 
     private void OnDeletePressed()
     {
         if (Display.Length > 0)
+        {
+            ClearDestination();
             Display = Display.Substring(0, Display.Length - 1);
+        }
+    }
+
+    // Any numberpad edit means the operator is entering an IATA, so drop whatever destination was chosen before.
+    // Must run before Display changes, because reaching 10 digits sets the IATA destination.
+    private void ClearDestination()
+    {
+        _appState.IATA = "";
+        _appState.Destination = 0;
     }
 
     private void AppState_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -81,12 +107,19 @@ internal sealed class NumberpadViewModel : INotifyPropertyChanged
             {
                 Display = "";
                 EditEnabled = false;
+                DeleteEnabled = false;
             }
             else
             {
                 Display = "";
                 EditEnabled = true;
+                DeleteEnabled = true;
             }
+        }
+        else if (e.PropertyName == nameof(AppState.Dispatched) && _appState.Dispatched)
+        {
+            EditEnabled = false;
+            DeleteEnabled = false;
         }
     }
 
